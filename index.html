@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicedany Valle | Mobile QA Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a30;
+      --panel-2: #18223d;
+      --text: #e8edf7;
+      --muted: #a9b4cc;
+      --accent: #66a3ff;
+      --accent-2: #8fd3ff;
+      --line: rgba(255,255,255,0.08);
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --radius: 18px;
+      --max: 1150px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #08101f 0%, #0d1530 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at top left, rgba(102,163,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(143,211,255,0.14), transparent 22%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(143,211,255,0.25);
+      border-radius: 999px;
+      color: var(--accent-2);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.7rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: bold;
+      border: 1px solid var(--line);
+      transition: 0.2s ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+      border: none;
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .hero-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--accent-2);
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 9px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+    }
+
+    .experience-item {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .experience-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .experience-item ul {
+      padding-left: 18px;
+    }
+
+    .experience-item li {
+      margin-bottom: 8px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .project-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #223354, #17233d);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.05);
+      filter: brightness(0.72);
+    }
+
+    .image-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.05));
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 0.2px;
+    }
+
+    .project-content {
+      padding: 22px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .project-content ul {
+      padding-left: 18px;
+      margin-bottom: 14px;
+    }
+
+    .project-content li {
+      margin-bottom: 8px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .artifact {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .artifact h3 {
+      margin-bottom: 12px;
+    }
+
+    .artifact p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .artifact ul {
+      padding-left: 18px;
+    }
+
+    .artifact li {
+      margin-bottom: 8px;
+    }
+
+    .contact-card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .footer {
+      padding: 32px 0 50px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .cards,
+      .project-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 60px;
+      }
+
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Mobile QA • App Testing • User Support</span>
+        <h1>Vicedany Valle</h1>
+        <p>
+          Mobile Application Developer and QA Tester based in Houston with hands-on experience
+          testing mobile and web applications, validating APIs, documenting defects, supporting users,
+          and improving app quality across the release lifecycle.
+        </p>
+        <p>
+          I focus on manual testing, bug reporting, release validation, crash analysis, usability,
+          and clear communication between users, testers, and developers.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn primary" href="https://github.com/ViceCityGhost" target="_blank">View GitHub</a>
+          <a class="btn secondary" href="https://linkedin.com/in/vicedany-valle" target="_blank">View LinkedIn</a>
+          <a class="btn secondary" href="mailto:vicevalle505@gmail.com">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>QA Snapshot</h3>
+        <p style="color: var(--muted);">
+          Practical experience in application testing, release validation, API verification,
+          issue triage, and technical support.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>25+</strong>
+            Bugs identified and resolved
+          </div>
+          <div class="stat">
+            <strong>30%</strong>
+            Faster issue resolution turnaround
+          </div>
+          <div class="stat">
+            <strong>20+</strong>
+            Technical issues resolved daily in support
+          </div>
+          <div class="stat">
+            <strong>Mobile • Web</strong>
+            Cross-platform testing mindset
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Core Skills</h2>
+      <p class="section-subtitle">
+        My experience combines structured QA testing, troubleshooting, release validation,
+        documentation, and user-facing support.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Manual Testing</span>
+        <span class="tag">Mobile App QA</span>
+        <span class="tag">Web Testing</span>
+        <span class="tag">Test Cases</span>
+        <span class="tag">Test Plans</span>
+        <span class="tag">Bug Reporting</span>
+        <span class="tag">Regression Testing</span>
+        <span class="tag">UAT Support</span>
+        <span class="tag">API Testing</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Swagger</span>
+        <span class="tag">TestFlight</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">Xcode Debugging</span>
+        <span class="tag">Issue Triage</span>
+        <span class="tag">Technical Documentation</span>
+        <span class="tag">User Support</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">
+        Experience that directly aligns with mobile QA, app support, release testing, and issue communication.
+      </p>
+
+      <div class="experience-item">
+        <h3>Mobile Application Developer and QA Tester | Houston, TX</h3>
+        <div class="meta">September 2023 – Present</div>
+        <ul>
+          <li>Improved mobile app stability by identifying and resolving 25+ functional and UI defects through structured manual testing across simulators and real devices.</li>
+          <li>Reduced crash frequency during development cycles by analyzing runtime logs and debugging SwiftUI application errors using Xcode diagnostic tools.</li>
+          <li>Designed and executed detailed test cases and test plans covering UI validation, API responses, edge cases, and performance scenarios.</li>
+          <li>Documented reproducible bugs with step-by-step instructions, screenshots, and severity classifications, improving resolution turnaround time by 30%.</li>
+          <li>Validated API endpoints using Postman and Swagger to ensure correct request and response handling and backend data integrity.</li>
+          <li>Conducted release validation through TestFlight beta builds before App Store submission.</li>
+          <li>Monitored application analytics and crash metrics using Firebase to identify performance bottlenecks and usability issues.</li>
+          <li>Created user-friendly documentation and setup guides to support onboarding and reduce support inquiries.</li>
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <h3>Tech Specialist | Staples | Houston, TX</h3>
+        <div class="meta">August 2021 – April 2023</div>
+        <ul>
+          <li>Resolved 20+ technical issues daily involving hardware, software, connectivity, and mobile device troubleshooting.</li>
+          <li>Translated technical problems into clear, actionable solutions for non-technical users.</li>
+          <li>Diagnosed connectivity, application, and device compatibility issues through structured troubleshooting workflows.</li>
+          <li>Maintained detailed support case documentation to track recurring issue trends and support escalation when needed.</li>
+          <li>Provided frontline support and communicated workarounds, timelines, and resolutions clearly to customers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Application Testing Experience</h2>
+      <p class="section-subtitle">
+        In addition to core QA work, I have experience thinking through how different app types should be tested from a user and quality perspective.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Book Reading App</h3>
+          <p>
+            Focused on readability, navigation flow, session behavior, and accessibility.
+          </p>
+          <ul>
+            <li>Tested page navigation, bookmarks, dark mode, and font scaling behavior</li>
+            <li>Validated smooth reading flow across different screen sizes</li>
+            <li>Checked offline access behavior and session persistence</li>
+            <li>Verified readable contrast, layout consistency, and usability</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Fitness App</h3>
+          <p>
+            Focused on tracking workflows, timers, data accuracy, and user state changes.
+          </p>
+          <ul>
+            <li>Tested workout logging, timers, progress tracking, and profile updates</li>
+            <li>Validated fields for reps, weight, duration, and goals</li>
+            <li>Checked app interruption and resume behavior during active usage</li>
+            <li>Reviewed consistency between frontend display and backend responses</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>General Mobile and Web Applications</h3>
+          <p>
+            Applied QA principles across common product workflows and user-facing features.
+          </p>
+          <ul>
+            <li>Verified login, registration, forms, and error handling</li>
+            <li>Tested responsive layouts and platform-specific UI behavior</li>
+            <li>Documented edge cases, crashes, and reproducible defects</li>
+            <li>Supported release checks and regression validation after fixes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Featured QA Projects</h2>
+      <p class="section-subtitle">
+        Make sure your screenshots are inside the <strong>images</strong> folder next to this HTML file.
+      </p>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="project-image">
+            <img src="./images/qa-dashboard.png" alt="Mobile app QA dashboard screenshot">
+            <div class="image-caption">Mobile app QA dashboard and testing workflow</div>
+          </div>
+          <div class="project-content">
+            <h3>Mobile App QA and Release Testing</h3>
+            <p>
+              Structured testing workflow for a mobile application focused on stability, release readiness,
+              API validation, and defect reporting.
+            </p>
+            <ul>
+              <li>Created test cases for login, navigation, validation, and API-connected features</li>
+              <li>Tested across simulators, real devices, and TestFlight beta builds</li>
+              <li>Used Firebase to review crashes and identify recurring issues</li>
+              <li>Validated backend behavior using Postman and Swagger</li>
+              <li>Performed regression checks after fixes and before release</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="./images/book-app.png" alt="Book reading app screenshot">
+            <div class="image-caption">Book reading app UI and reading flow validation</div>
+          </div>
+          <div class="project-content">
+            <h3>Book Reading App Testing</h3>
+            <p>
+              QA approach for a reading-focused application emphasizing readability, usability,
+              and consistent behavior across device settings.
+            </p>
+            <ul>
+              <li>Tested reading flow, chapter navigation, bookmarks, and theme changes</li>
+              <li>Checked large text behavior, dark mode, and readability across screens</li>
+              <li>Verified layout consistency and session persistence</li>
+              <li>Documented usability issues and edge-case behavior clearly</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="./images/fitness-app.png" alt="Fitness app screenshot">
+            <div class="image-caption">Fitness app testing for workout logging and progress tracking</div>
+          </div>
+          <div class="project-content">
+            <h3>Fitness App Workflow Testing</h3>
+            <p>
+              Testing focused on active user workflows, timer behavior, tracking logic,
+              and input validation under real-world usage conditions.
+            </p>
+            <ul>
+              <li>Tested workout logging, timers, profile flows, and progress updates</li>
+              <li>Validated invalid inputs, state changes, and app interruption handling</li>
+              <li>Reviewed data consistency between interface and saved values</li>
+              <li>Verified user experience across multiple scenarios and screen states</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-image">
+            <img src="./images/anime-tracker.png" alt="Anime Tracker screenshot">
+            <div class="image-caption">Anime Tracker interface with API-driven search and progress features</div>
+          </div>
+          <div class="project-content">
+            <h3>Anime Tracker</h3>
+            <p>
+              Full-stack project involving API integration, interface testing,
+              and user workflow validation.
+            </p>
+            <ul>
+              <li>Validated interface flows, search, data rendering, and progress-related features</li>
+              <li>Tested API-connected functionality and edge-case responses</li>
+              <li>Reviewed consistency across views and interaction states</li>
+              <li><a href="https://vicecityghost.github.io/amtracker/" target="_blank">View Project</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Sample QA Artifacts</h2>
+      <p class="section-subtitle">
+        Examples of how I think about structured testing and issue documentation.
+      </p>
+
+      <div class="two-col">
+        <div class="artifact">
+          <h3>Sample Test Case</h3>
+          <p><strong>Feature:</strong> User Login</p>
+          <ul>
+            <li><strong>Objective:</strong> Verify user can log in with valid credentials</li>
+            <li><strong>Precondition:</strong> User account exists</li>
+            <li><strong>Steps:</strong> Open app, go to login, enter valid email and password, tap Login</li>
+            <li><strong>Expected Result:</strong> User is redirected to the dashboard successfully</li>
+            <li><strong>Test Type:</strong> Functional / Regression</li>
+          </ul>
+        </div>
+
+        <div class="artifact">
+          <h3>Sample Bug Report</h3>
+          <p><strong>Title:</strong> App crashes when submitting empty profile form</p>
+          <ul>
+            <li><strong>Environment:</strong> iPhone 13, iOS 17</li>
+            <li><strong>Severity:</strong> High</li>
+            <li><strong>Steps:</strong> Open profile settings, clear required fields, tap Save</li>
+            <li><strong>Expected Result:</strong> Validation message appears</li>
+            <li><strong>Actual Result:</strong> App crashes immediately</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Tools and Technologies</h2>
+      <p class="section-subtitle">
+        Tools I have used for testing, debugging, validation, and development support.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>QA and Release Tools</h3>
+          <ul>
+            <li>Postman</li>
+            <li>Swagger</li>
+            <li>Firebase Crashlytics</li>
+            <li>TestFlight</li>
+            <li>Xcode Diagnostics</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Development and Technical Stack</h3>
+          <ul>
+            <li>SwiftUI</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>SQL</li>
+            <li>React</li>
+            <li>Node.js</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>QA Strengths</h3>
+          <ul>
+            <li>Cross-platform testing mindset</li>
+            <li>Bug reproduction and triage</li>
+            <li>Clear issue communication</li>
+            <li>User-focused troubleshooting</li>
+            <li>Process improvement and documentation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Why I Fit a Mobile QA and Support Role</h2>
+      <p class="section-subtitle">
+        I bring a mix of technical testing, user support, and communication skills that align well with app testing and support environments.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Quality Focus</h3>
+          <p>
+            I enjoy finding issues before users do and making sure applications are reliable,
+            stable, and easy to use.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Support Mindset</h3>
+          <p>
+            My technical support background helps me troubleshoot systematically,
+            communicate clearly, and keep users informed.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Continuous Improvement</h3>
+          <p>
+            I look for recurring issues, missing edge cases, and opportunities to improve testing,
+            documentation, and release confidence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="contact-card">
+        <h2 class="section-title">Contact</h2>
+        <p>
+          Feel free to reach out for opportunities in mobile QA, application testing, or technical support.
+        </p>
+        <div class="hero-buttons" style="justify-content:center;">
+          <a class="btn primary" href="mailto:vicevalle505@gmail.com">Email Me</a>
+          <a class="btn secondary" href="https://github.com/ViceCityGhost" target="_blank">GitHub</a>
+          <a class="btn secondary" href="https://linkedin.com/in/vicedany-valle" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 Vicedany Valle | Mobile QA Portfolio
+    </div>
+  </footer>
+
+</body>
+</html>
